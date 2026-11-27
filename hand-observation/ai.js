@@ -41,5 +41,5 @@ function review(){ $("aiExport").disabled=!(draft&&$("aiReviewed").checked&&$("a
 $("aiReview").oninput=()=>{$("aiReviewed").checked=false;review()};$("aiReviewed").onchange=review;
 $("aiExport").onclick=()=>{if(!draft||!$("aiReviewed").checked||!$("aiReview").value.trim()||!$("aiProvider").value.trim())return;const v={schema:"hand-ai-reviewed/1.0",source:"外部AI或虚构示例（人工填写）",provider:$("aiProvider").value.trim(),review:$("aiReview").value.trim(),reviewedAt:new Date().toISOString(),draft};const u=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="掌中有知-AI辅助复核.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);say("已发起导出独立AI辅助记录，不含图片，不覆盖六维记录")};
 $("aiClear").onclick=clear;window.addEventListener("handcapturechange",gate);window.addEventListener("pagehide",clear);gate()}
-return {init,validate,sample,prompt,rules};
+return {init,validate,sample,prompt,rules,reportReview:()=>{if(!draft||!$('aiReviewed').checked||!$('aiReview').value.trim()||!$('aiProvider').value.trim())return null;return JSON.parse(JSON.stringify({provider:$('aiProvider').value.trim(),review:$('aiReview').value.trim(),draft}));}};
 })();HandAI.init();
