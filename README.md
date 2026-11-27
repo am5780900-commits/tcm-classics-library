@@ -1,4 +1,4 @@
-# 放轻松·乐自在｜中医经典智慧知识库 V1.0.2
+# 放轻松·乐自在｜中医经典智慧知识库 V1.0.3
 
 读经典 · 悟生命 · 养身心
 
@@ -7,8 +7,8 @@
 资源盘点与版权核查阶段。尚未发布古籍全文。
 
 - 上游：https://github.com/xiaopangxia/TCM-Ancient-Books （master）
-- data/catalog.json：首批12项已核实文件路径、开头与文件版本，非全量。
-- tools/inventory.py：Python 3 标准库脚本，通过 GitHub API 获取完整文件树，仅保存文件元数据，不下载正文。运行 `python tools/inventory.py`，输出 data/inventory.json（默认不提交）。
+- data/catalog.json：当前100条来自上游可见文件目录，其中12条曾抽样验证；完整性以 complete 字段为准。
+- tools/inventory.py：通过 GitHub API 采集完整 TXT 文件树元数据，拒绝截断或意外缩减结果，不下载正文。
 - RIGHTS.md：内容准入规则。
 
 当前仓库为公开仓库，仅保存书目元数据和原创工程文件。目录索引不等于内容授权。任何正文导入须逐项核实底本、数字化来源及权利状态。
@@ -16,3 +16,5 @@
 本项目用于经典学习，不提供诊断、处方或治疗建议。古籍观点与现代医学证据须区分。
 
 V1.0.2：新增 index.html、styles.css、app.js、.nojekyll；提供移动端书架、书名/编号/分类检索、九大研习主题（仅食养已关联书目）、每日轮换书目、来源记录及3D图谱入口。静态站点部署：Settings → Pages → Deploy from a branch → main / (root)。尚未确认线上部署或手机实测。下一阶段：V1.0.3 全量书目盘点与检索扩展；正文检索仅限通过准入审核的文本。
+
+V1.0.3：多关键词检索、精确书名优先、全角数字兼容、每24条增量展示。Actions 中手动运行「全量书目盘点」可生成并提交目录；工作流尚未运行验证。由 GITHUB_TOKEN 推送的提交可能不会触发 Pages 构建，需检查站点并在必要时用普通提交重新触发。正文及AI研读仍未开放。
