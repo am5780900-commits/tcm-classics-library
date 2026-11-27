@@ -43,6 +43,6 @@ $("assetDelete").onclick=()=>{if(active&&confirm("删除该资产？建议先备
 $("assetBackup").onclick=()=>{try{download("品牌资产备份.json",localStorage.getItem(key)||JSON.stringify({version:1,items:data}),"application/json")}catch(e){say("无法读取备份。")}};
 $("assetRestore").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>10000000)throw Error("文件过大");const imported=validate(JSON.parse(await f.text()));if(!confirm("合并备份，同编号以导入为准；未保存编辑将丢失。继续？"))return;const m=new Map(data.map(v=>[v.id,v]));for(const v of imported)m.set(v.id,v);if(commit([...m.values()])){active=null;dirty=false;$("assetEditor").hidden=true;draw();say("已恢复备份。")}}catch(e){say("恢复失败："+e.message)}};
 for(const [id,origin] of [["assetFromResearch","经典研读"],["assetFromSeason","节气研习"],["assetFromBody","身体图谱"]])$(id).onclick=()=>transfer(origin);
-draw()}
+$("seasonToAssets").onclick=()=>transfer("节气研习");$("researchToAssets").onclick=()=>transfer("经典研读");draw()}
 return {init,validate,markdown,prompt,transfer,types};
 })();Assets.init();
