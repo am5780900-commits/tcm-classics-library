@@ -1,0 +1,5 @@
+data/inventory.json
+.env
+.env.*
+private/
+__pycache__/
