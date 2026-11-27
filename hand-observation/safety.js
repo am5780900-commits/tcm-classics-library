@@ -1,10 +1,10 @@
 "use strict";
 const HandSafety=(()=>{
-const $=id=>document.getElementById(id), limit=16*1024*1024, rounds=600000, schema="hand-vault/1.0", enc=new TextEncoder(), dec=new TextDecoder("utf-8",{fatal:true});
+const $=id=>document.getElementById(id), limit=16*1024*1024, rounds=600000, schema="hand-vault/1.0", enc=new TextEncoder();
 const tasks=["首页与任务导航","知情同意及撤回清除","六视角照片采集与替换","点位及圈选标注","六维记录与实测校验","AI提示词及人工复核","HTML报告下载与离线打开","阶段JSON导入及双图对照","家庭索引导入及重复校验","家庭备份恢复（虚构资料）","加密文件往返与错误密码拒绝","iPhone Safari 操作及下载","隐私检查：URL、网络、存储","无障碍与窄屏阅读"];
 let epoch=0,busy=false,output=null;
 function b64(a){let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
-function un64(s){if(typeof s!=="string"||s.length>Math.ceil((limit+2048)*4/3)+8||!/^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s))throw Error("编码无效");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function un64(s){if(typeof s!=="string"||s.length>Math.ceil((limit+2048)*4/3)+8||s.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error("编码无效");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function pass(p){if(typeof p!=="string"||Array.from(p).length<12||p.length>256)throw Error("请输入至少12字符且不超过256字符的独立口令")}
 async function key(p,salt){pass(p);const base=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:rounds,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 function envelope(v){if(!v||Object.keys(v).length!==5||v.schema!==schema||v.iterations!==rounds)throw Error("不支持的加密文件版本");const salt=un64(v.salt),iv=un64(v.iv),data=un64(v.data);if(salt.length!==16||iv.length!==12||data.length<17||data.length>limit+16)throw Error("加密文件长度无效");return {salt,iv,data}}
