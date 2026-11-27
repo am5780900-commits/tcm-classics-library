@@ -1,5 +1,5 @@
 "use strict";
-const themes=[["生命大道",[]],["经络腧穴",[]],["徒手整调",[]],["顺时而活",[]],["食养智慧",["食养","本草"]],["睡眠养护",[]],["女性健康",[]],["家庭健康",[]],["现代科学",[]]];
+const themes=[["生命大道",[]],["经络腧穴",[]],["徒手整调",[]],["顺时而活",[]],["食养智慧",["食养"]],["睡眠养护",[]],["女性健康",[]],["家庭健康",[]],["现代科学",[]]];
 const filterBooks=(items,q,cat,theme)=>items.filter(b=>(!cat||b.category_provisional===cat)&&(!theme||theme.includes(b.category_provisional))&&[b.title,b.id,b.category_provisional].join(" ").toLowerCase().includes(q.trim().toLowerCase()));
 const dailyIndex=(date,n)=>Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)%n;
 const $=id=>document.getElementById(id);
