@@ -1,0 +1,9 @@
+"use strict";
+const HandContract=(()=>{
+const schema="hand-observation/1.0";
+const dimensions=[["shape","手部形态","手掌、手指外观与左右差异","image"],["skin","皮肤外观","可见干燥、脱屑等；光线影响颜色","image"],["motion","关节活动","主动屈伸、张合的实际记录","self"],["grip","握持功能","日常抓握自述或握力计实测","self"],["feeling","主观感受","本人描述的冷热、麻木、疼痛与舒适度","self"],["habit","生活习惯","本人记录的伏案、手机、家务与活动","self"]];
+const states=["清楚","部分","不清","未见"],methods=["image","self","measured"];
+function validate(v){if(!v||v.schema!==schema||v.synthetic!==true||!["左手","右手","未确认"].includes(v.side)||!Array.isArray(v.entries)||v.entries.length!==6)throw Error("仅接受六维虚构示例");const seen=new Set();for(const e of v.entries){const d=dimensions.find(d=>d[0]===e.id);if(!d||seen.has(e.id)||!methods.includes(e.method)||typeof e.description!=="string"||e.description.length>500)throw Error("字段无效");seen.add(e.id);if(d[3]==="image"){if(e.method!=="image"||!states.includes(e.visibility))throw Error("影像状态无效");if(["不清","未见"].includes(e.visibility)&&e.description!=="")throw Error("不可辨识内容不得补造")}else{if(e.visibility!==null||e.method==="image"||(e.method==="measured"&&e.id!=="grip"))throw Error("自述与影像必须分开");}if(e.method==="measured"){if(!Number.isFinite(e.value)||e.value<0||e.unit!=="kgf"||typeof e.instrument!=="string"||!e.instrument.trim()||e.instrument.length>100)throw Error("握力实测需数值、单位和仪器")}else if(e.value!==null||e.unit!==null||e.instrument!==null)throw Error("非实测不可填写测量值");}return true}
+function sample(){return {schema,synthetic:true,side:"未确认",entries:dimensions.map(([id,label,desc,method])=>({id,method,visibility:method==="image"?"未见":null,description:method==="image"?"":"虚构演示：未采集",value:null,unit:null,instrument:null}))}}
+return {schema,dimensions,validate,sample};
+})();
