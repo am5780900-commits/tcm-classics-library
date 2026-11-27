@@ -1,0 +1,137 @@
+{
+  "scope": "12 verified file paths and header samples; not full inventory",
+  "items": [
+    {
+      "id": "000",
+      "title": "神农本草经",
+      "category_provisional": "本草",
+      "path": "000-神农本草经.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/000-%E7%A5%9E%E5%86%9C%E6%9C%AC%E8%8D%89%E7%BB%8F.txt",
+      "blob_sha": "4141a7280495c802a40e2f5426b0cb921fe72d5e",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "001",
+      "title": "吴普本草",
+      "category_provisional": "本草",
+      "path": "001-吴普本草.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/001-%E5%90%B4%E6%99%AE%E6%9C%AC%E8%8D%89.txt",
+      "blob_sha": "b89f3241d800b5b8405c910e9ef16dacff5ff72c",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "002",
+      "title": "本草经集注",
+      "category_provisional": "本草",
+      "path": "002-本草经集注.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/002-%E6%9C%AC%E8%8D%89%E7%BB%8F%E9%9B%86%E6%B3%A8.txt",
+      "blob_sha": "6453170ed9b6cd1f709ee273efe255a62eec6da9",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "004",
+      "title": "食疗本草",
+      "category_provisional": "食养",
+      "path": "004-食疗本草.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/004-%E9%A3%9F%E7%96%97%E6%9C%AC%E8%8D%89.txt",
+      "blob_sha": "fe60147bafcb4033e6523fe60e2c83292dadf029",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "009",
+      "title": "饮膳正要",
+      "category_provisional": "食养",
+      "path": "009-饮膳正要.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/009-%E9%A5%AE%E8%86%B3%E6%AD%A3%E8%A6%81.txt",
+      "blob_sha": "07e8699a336924f2a49535088baefadb973a399c",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "013",
+      "title": "本草纲目",
+      "category_provisional": "本草",
+      "path": "013-本草纲目.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/013-%E6%9C%AC%E8%8D%89%E7%BA%B2%E7%9B%AE.txt",
+      "blob_sha": "3c15ed8efd48c5342549baaaac301127df00b667",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "039",
+      "title": "雷公炮炙论",
+      "category_provisional": "炮制",
+      "path": "039-雷公炮炙论.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/039-%E9%9B%B7%E5%85%AC%E7%82%AE%E7%82%99%E8%AE%BA.txt",
+      "blob_sha": "27a7221b206059547517805b7148fd4ca949740f",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "048",
+      "title": "思考中医",
+      "category_provisional": "现代著作",
+      "path": "048-思考中医.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/048-%E6%80%9D%E8%80%83%E4%B8%AD%E5%8C%BB.txt",
+      "blob_sha": "3e6cc89836158ddf9d67bd21202af76226fe5792",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "049",
+      "title": "五十二病方",
+      "category_provisional": "医方",
+      "path": "049-五十二病方.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/049-%E4%BA%94%E5%8D%81%E4%BA%8C%E7%97%85%E6%96%B9.txt",
+      "blob_sha": "9bc0eeda8a22f6b95ccc51dc9909ab9e9350f6f5",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "051",
+      "title": "千金翼方",
+      "category_provisional": "医方",
+      "path": "051-千金翼方.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/051-%E5%8D%83%E9%87%91%E7%BF%BC%E6%96%B9.txt",
+      "blob_sha": "9db2087670dfaf871bd15448bd0a8e9eddcdca19",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "053",
+      "title": "外台秘要",
+      "category_provisional": "医方",
+      "path": "053-外台秘要.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/053-%E5%A4%96%E5%8F%B0%E7%A7%98%E8%A6%81.txt",
+      "blob_sha": "2ba1a9fd5a269226e748a798b17779f9049a5713",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    },
+    {
+      "id": "075",
+      "title": "肘后备急方",
+      "category_provisional": "医方",
+      "path": "075-肘后备急方.txt",
+      "source_url": "https://github.com/xiaopangxia/TCM-Ancient-Books/blob/master/075-%E8%82%98%E5%90%8E%E5%A4%87%E6%80%A5%E6%96%B9.txt",
+      "blob_sha": "8c447df10296aae486b2f3c2d06e9e8b25009ad0",
+      "rights": "unverified",
+      "publish_text": false,
+      "header_sample_checked": true
+    }
+  ]
+}
