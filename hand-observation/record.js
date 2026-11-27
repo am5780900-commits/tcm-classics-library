@@ -25,5 +25,5 @@ $("recordSave").onclick=()=>{try{const v=read();saved.set(side,JSON.parse(JSON.s
 $("recordExport").onclick=()=>{try{const v=read();const u=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="掌中有知-"+side+"-六维记录.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);say("已发起导出当前记录（不含照片，未加密）")}catch(e){say(e.message)}};
 $("recordReset").onclick=()=>{if(confirm("清除当前手别的草稿及已保存记录？")){saved.delete(side);fill(null);say("已清除当前手别")}};
 window.addEventListener("handcapturechange",()=>{if(!$("captureConsent").checked)clear();else controls()});window.addEventListener("pagehide",clear);fill(null)}
-return {init,validate};
+return {init,validate,reportRecords:()=>{if(!$('captureConsent').checked)throw Error('请先确认知情同意');const v=read(), all=new Map(saved);all.set(v.side,v);return JSON.parse(JSON.stringify([...all.values()]));}};
 })();HandRecord.init();
